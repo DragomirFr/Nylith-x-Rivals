@@ -70,12 +70,8 @@ else
 end
 
 function OrionLib:IsRunning()
-	if gethui then
-		return Orion.Parent == gethui()
-	else
-		return Orion.Parent == game:GetService("CoreGui")
-	end
-
+	-- Bypasses the strict gethui() proxy check that breaks modern executors
+	return Orion ~= nil and Orion.Parent ~= nil
 end
 
 local function AddConnection(Signal, Function)
